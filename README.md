@@ -3,21 +3,21 @@
 > **Painel pessoal de inteligência financeira que junta Open Finance brasileiro e faturas em PDF em um só lugar.**  
 > Responde a uma pergunta essencial com honestidade: **para onde foi o seu dinheiro este mês, e quanto disso você ainda podia escolher?**
 
-100% privado, auto-hospedável, sem mensalidades de plataforma e feito para rodar na sua própria infraestrutura: seus bancos, suas chaves, seus dados.
+Privacidade por design, auto-hospedável, sem mensalidades de plataforma e com sincronização automática via Open Finance. Você controla a infraestrutura, o banco de dados e a configuração de IA.
 
 ---
 
 ## ✨ Destaques do Projeto
 
 - 🏦 **Open Finance Brasileiro (Pluggy):** Conecte contas correntes e cartões de crédito dos principais bancos (Itaú, Nubank, Santander, Sicredi, Mercado Pago e outros). Suporta conexão direta ou via portal gratuito [Meu Pluggy](https://meu.pluggy.ai).
-- 📄 **Leitura de Faturas em PDF:** Importe PDFs históricos ou de bancos não conectados. A extração é feita localmente no navegador via `pdf.js` — **seu arquivo PDF nunca é enviado para servidores externos**.
-- 🧠 **IA com Custo Zero via Assinatura Local:** Conecte diretamente aos CLIs locais do **Claude Code** (Claude Pro/Max) ou **Codex CLI** (ChatGPT Plus) autenticados na sua máquina com R$ 0,00 de cobrança extra por tokens, visualizando cota e consumo da sessão em tempo real.
+- 📄 **Leitura de Faturas em PDF:** Importe PDFs históricos ou de bancos não conectados. A leitura do arquivo é feita localmente no navegador via `pdf.js`, sem enviar o PDF original. Se a extração com IA for utilizada, trechos de texto filtrados são enviados ao provedor configurado.
+- 🧠 **IA via Assinatura Existente:** Conecte aos CLIs do **Claude Code** ou **Codex CLI** já autenticados na sua máquina, usando a franquia disponível na assinatura, sem precisar contratar uma API separada. O modelo processa as solicitações no provedor.
 - ☁️ **IA Multi-Provedor Cloud:** Se preferir chaves de API, conecte facilmente com **Anthropic Claude**, **OpenAI GPT** ou **OpenRouter** diretamente pela interface ou pelo assistente CLI `npm run setup:ia`.
 - 📊 **Painel com Foco em Escolhas:** Separa despesas fixas/compromissadas de escolhas discricionárias. Você vê exatamente quanto sobrou para decidir antes do dia 1.
 - 🎯 **Plano de 3 Meses & Parcelas Futuras:** Projeção clara de fluxo de caixa, parcelamentos que vencem nos próximos meses e metas sem regras rígidas de orçamento.
 - 🛡️ **Privacidade & Segurança por Design:** 
   - CPF, agência e dados de titulares são descartados na ingestão.
-  - Sanitização automática anti-vazamento de dados pessoais antes de qualquer prompt de IA.
+  - Filtros de sanitização e minimização de dados nos fluxos de IA, para reduzir a exposição de informações pessoais.
   - Autenticação com senha única em hash `scrypt` com proteção progressiva contra força bruta.
   - Zero variáveis públicas expostas (`NEXT_PUBLIC_`).
 
@@ -207,24 +207,23 @@ O app abrirá em tela cheia, sem barra de endereços, com o mesmo visual e fluid
 
 ## 🔒 Compromisso de Segurança e Privacidade
 
-> **💡 Dica de Segurança Máxima: Por que a opção mais segura é rodar localmente (`localhost`)?**  
-> Embora o Raio-X possa ser hospedado na Vercel ou VPS, **a execução local (`npm run dev`) é o padrão ouro de soberania e privacidade**.  
-> Rodando na sua própria máquina:
-> 1. Seus dados e chaves nunca passam por servidores ou ambientes serverless compartilhados na nuvem.
-> 2. Você pode usar a **IA local via terminal** (`Claude Code CLI` ou `Codex CLI`), processando faturas e diagnósticos **sem enviar nenhum dado para APIs externas**.
-> 3. Seu banco PostgreSQL e suas faturas ficam estritamente confinados ao seu hardware e ambiente privado.
+> **💡 Mais controle sobre a infraestrutura: rodar localmente (`localhost`)**  
+> Além de hospedar na Vercel ou em uma VPS, você pode executar o Raio-X no próprio computador (`npm run dev`).  
+> 1. O servidor do aplicativo roda na sua máquina, sem depender de uma hospedagem compartilhada. A sincronização Open Finance continua usando a API da Pluggy.
+> 2. Se usar IA, o `Claude Code CLI` ou o `Codex CLI` roda no computador, mas envia o prompt ao serviço do modelo para processamento, assim como as integrações por API. Isso não é inferência offline. O tratamento dos dados segue as políticas e configurações do provedor utilizado.
+> 3. O banco PostgreSQL permanece na infraestrutura configurada por você. Se usar o Neon, os registros ficam armazenados na nuvem; executar o app localmente não torna o banco local.
 
 ### 1. Como credenciais e dados de cartão são guardados
 - **Zero Senhas ou Números Completos:** O Raio-X **nunca** tem acesso, nunca solicita e nunca armazena senhas bancárias, chaves de acesso, agência/conta ou números de cartão (código CVV e número PAN de 16 dígitos).
 - **Apenas Identificação Visual:** No banco de dados, fica armazenado unicamente os **últimos 4 dígitos** (`last4`) e o apelido que você definir (ex: "Nubank Roxo", "Itaú Azul") para permitir a distinção das faturas na interface.
 - **Open Finance Brasileiro Oficial:** A sincronização bancária utiliza a API da **Pluggy** (instituição autorizada pelo Banco Central). O consentimento é concedido diretamente no ambiente seguro do seu banco, em modo **100% somente leitura** (impossível realizar transferências, movimentações ou Pix).
-- **Faturas em PDF 100% Offline:** Se importar faturas antigas em PDF, a leitura é feita localmente no seu próprio navegador via `pdf.js` — **o arquivo PDF nunca é transmitido para servidores de terceiros**.
+- **Leitura local de faturas em PDF:** O `pdf.js` lê o arquivo original no navegador. Na extração com IA, trechos de texto passam por filtros antes do envio ao provedor. Os lançamentos importados são gravados no banco configurado.
 
 ### 2. O que vai (e o que NÃO vai) para os modelos de IA
-Nenhum extrato cru ou objeto de banco de dados é enviado para inteligências artificiais. Antes de qualquer prompt:
-- **Sanitização de Documentos:** CPFs, CNPJs, códigos de autorização bancária e linhas digitáveis são removidos automaticamente via regex antes do envio.
-- **Anonimização de Pessoas Físicas (Pix/TED):** Transferências entre pessoas físicas têm os nomes reais suprimidos, sendo substituídos por identificadores neutros (ex: *"Pix pessoa A"*, *"Pix pessoa B"*), resguardando quem enviou ou recebeu o dinheiro.
-- **Carga Mínima de Prompt:** A IA recebe estritamente: `data`, `valor`, `categoria` e o `nome normalizado do estabelecimento` para categorização e diagnósticos de gastos.
+Ao utilizar IA, o Raio-X procura minimizar os dados enviados aos provedores. Os prompts são preparados para cada função, sem enviar o PDF original ou o banco inteiro:
+- **Sanitização de Documentos:** Filtros de texto buscam identificar e remover ou mascarar informações pessoais e códigos bancários antes do envio à IA. Esses filtros reduzem a exposição, mas não garantem anonimização completa.
+- **Mascaramento de Pessoas Físicas (Pix/TED):** Lançamentos identificados como transferências entre pessoas físicas recebem rótulos neutros (ex: *"Pix pessoa A"*, *"Pix pessoa B"*) nos fluxos de IA que usam essas informações.
+- **Minimização dos prompts:** O conteúdo depende da função utilizada e pode incluir datas, valores, categorias, descrições normalizadas, apelidos, totais, metas, preferências e trechos filtrados de faturas, conforme necessário.
 - **Isolamento de Processos CLI:** Quando executado via terminal local, o Claude Code roda com o parâmetro restritivo `--tools ""` (modo somente consulta, sem permissão para executar comandos shell ou alterar arquivos no seu computador).
 
 ### 3. Minimização e Soberania dos Dados
