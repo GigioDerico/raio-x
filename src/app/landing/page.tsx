@@ -6,7 +6,7 @@ export const metadata = {
     absolute: 'Raio-X — A verdade sobre o seu dinheiro, sem planilhas',
   },
   description:
-    'Painel pessoal de finanças que junta Open Finance brasileiro e faturas em PDF em um só lugar. 100% privado, auto-hospedável e sem mensalidades.',
+    'Painel pessoal de finanças que junta Open Finance brasileiro e faturas em PDF em um só lugar. Privacidade por design, auto-hospedável e com sincronização automática.',
 };
 
 export default function LandingPage() {
@@ -42,7 +42,7 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="landing-hero">
         <div className="landing-tag">
-          <span>🛡️ 100% Privado</span>
+          <span>🛡️ Privacidade por design</span>
           <span className="dot">·</span>
           <span>Auto-hospedável</span>
           <span className="dot">·</span>
@@ -194,7 +194,7 @@ export default function LandingPage() {
             </p>
             <ul className="lista-pontos">
               <li>✓ Mostra exatamente a margem que você podia escolher</li>
-              <li>✓ 100% privado: seus dados ficam no seu próprio banco</li>
+              <li>✓ Seus registros ficam no banco que você configura</li>
               <li>✓ Sincronização automática via Open Finance e faturas em PDF</li>
             </ul>
           </div>
@@ -221,7 +221,7 @@ export default function LandingPage() {
             <div className="bento-icone">📄</div>
             <h3>Leitura de Faturas em PDF</h3>
             <p>
-              Importe faturas antigas com um arrastar de arquivo. A extração é feita localmente no navegador via <code>pdf.js</code> — seu PDF nunca sobe para servidores de terceiros.
+              Importe faturas antigas arrastando o arquivo. O <code>pdf.js</code> lê o PDF no navegador, sem enviar o arquivo original. Na extração com IA, trechos de texto filtrados são enviados ao provedor.
             </p>
           </div>
 
@@ -459,7 +459,7 @@ export default function LandingPage() {
       {/* Seção Segurança, Privacidade & IA */}
       <section id="seguranca" className="landing-secao">
         <div className="landing-secao-cabecalho">
-          <span className="landing-secao-tag">Segurança & Privacidade Absoluta</span>
+          <span className="landing-secao-tag">Segurança & Privacidade por Design</span>
           <h2>Como seus cartões, dados e IA são protegidos</h2>
           <p className="landing-secao-desc">
             Transparência radical: entenda o que é armazenado, como funciona a sincronização e o que a inteligência artificial realmente enxerga.
@@ -469,23 +469,23 @@ export default function LandingPage() {
         {/* Destaque Maior Segurança: Rodar Local */}
         <div className="landing-seguranca-destaque-local">
           <div className="badge-seguranca-maxima">
-            <span className="pulse-green" /> Opção Mais Segura de Todas
+            <span className="pulse-green" /> Mais Controle sobre a Infraestrutura
           </div>
           <div className="destaque-local-corpo">
             <div className="destaque-local-texto">
               <h3>🛡️ Rodar Localmente no seu Próprio Computador (Localhost)</h3>
               <p>
-                Se você busca o <strong>nível máximo de privacidade e soberania</strong>, recomendamos executar o Raio-X diretamente na sua própria máquina (<code>localhost:3000</code>).
+                Para ter <strong>mais controle sobre a hospedagem do aplicativo</strong>, você pode executar o Raio-X na sua própria máquina (<code>localhost:3000</code>).
               </p>
               <ul className="destaque-local-lista">
                 <li>
-                  <strong>Zero tráfego em servidores de hospedagem:</strong> Seus dados não passam por nenhuma nuvem serverless compartilhada ou intermediários de deploy.
+                  <strong>Servidor do aplicativo local:</strong> O Raio-X roda no seu computador, sem hospedagem compartilhada. A sincronização Open Finance continua passando pela API da Pluggy.
                 </li>
                 <li>
-                  <strong>IA 100% no seu terminal (Sem sair da máquina):</strong> Conecte-se aos CLIs locais do Claude Code ou Codex já autenticados no seu Mac ou Linux. O modelo categoriza e analisa seus gastos sem enviar requisições para provedores externos de API.
+                  <strong>IA via terminal ou API:</strong> O Claude Code e o Codex podem rodar no seu computador, mas enviam os prompts ao serviço do modelo para processamento. As políticas e configurações do provedor se aplicam aos dados enviados.
                 </li>
                 <li>
-                  <strong>Chaves e banco sob seu controle exclusivo:</strong> Suas variáveis de ambiente e o banco PostgreSQL ficam estritamente isolados no seu ambiente.
+                  <strong>Banco e chaves sob sua configuração:</strong> Você define a infraestrutura e controla as credenciais. Se usar o Neon, o banco e os registros ficam na nuvem, mesmo com o aplicativo rodando localmente.
                 </li>
               </ul>
             </div>
@@ -520,7 +520,7 @@ export default function LandingPage() {
             </p>
             <div className="seguranca-tag-box">
               <span>Faturas em PDF:</span>
-              <strong>A leitura é feita 100% no seu navegador via PDF.js. O arquivo PDF nunca é transmitido para servidores externos.</strong>
+              <strong>O PDF original é lido no navegador via PDF.js. Se usar IA na extração, trechos de texto filtrados são enviados ao provedor; os lançamentos são armazenados no banco configurado.</strong>
             </div>
           </div>
 
@@ -528,11 +528,11 @@ export default function LandingPage() {
             <div className="seguranca-icone">🧠</div>
             <h3>O que vai para o Modelo de IA</h3>
             <p>
-              Nenhum extrato cru ou dado de titular vai para os prompts. Todo lançamento passa por uma <strong>camada rigorosa de sanitização</strong> antes de qualquer processamento por LLMs:
+              Os prompts enviados ao provedor de IA passam por <strong>filtros de minimização e sanitização</strong> para reduzir a exposição de informações pessoais. O conteúdo depende da função utilizada:
             </p>
             <div className="seguranca-tag-box">
               <span>Sanitização ativa:</span>
-              <strong>CPFs, CNPJs e códigos são removidos. Transferências entre pessoas físicas viram identificadores anônimos (&quot;Pix pessoa A&quot;). A IA só vê data, valor e estabelecimento limpo.</strong>
+              <strong>Filtros buscam mascarar identificadores e códigos, e transferências identificadas entre pessoas físicas podem receber rótulos como &quot;Pix pessoa A&quot;. A IA pode receber lançamentos, totais, metas e texto filtrado de faturas; os filtros não garantem anonimização completa.</strong>
             </div>
           </div>
         </div>
@@ -558,7 +558,7 @@ export default function LandingPage() {
             <tbody>
               <tr>
                 <td>Onde ficam os dados?</td>
-                <td className="sim">No seu banco (100% seu)</td>
+                <td className="sim">No banco que você configura</td>
                 <td className="nao">Nos servidores deles</td>
                 <td>No seu computador</td>
               </tr>
@@ -570,7 +570,7 @@ export default function LandingPage() {
               </tr>
               <tr>
                 <td>Importação de Faturas em PDF</td>
-                <td className="sim">✓ Sim (Offline no navegador)</td>
+                <td className="sim">✓ Sim (leitura local no navegador)</td>
                 <td className="nao">✕ Quase nenhuma aceita</td>
                 <td className="nao">✕ Copiar e colar à mão</td>
               </tr>
